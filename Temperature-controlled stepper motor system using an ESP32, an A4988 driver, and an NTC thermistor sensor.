@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "author": "João Pedro Silva Valentim",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -105.6, "left": 91.24, "attrs": {} },
+    {
+      "type": "wokwi-ntc-temperature-sensor",
+      "id": "ntc1",
+      "top": -74.2,
+      "left": -87,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-stepper-motor",
+      "id": "stepper1",
+      "top": 51.61,
+      "left": 259.63,
+      "attrs": { "size": "17" }
+    },
+    { "type": "wokwi-a4988", "id": "drv1", "top": 187.2, "left": 33.6, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "ntc1:OUT", "esp:34", "green", [ "h28.8", "v-9.7" ] ],
+    [ "ntc1:VCC", "esp:3V3", "red", [ "h19.2", "v-38.4" ] ],
+    [ "ntc1:GND", "esp:GND.1", "black", [ "h9.6", "v86.4" ] ],
+    [ "esp:25", "drv1:STEP", "green", [ "v9.6", "h-105.45", "v105.6" ] ],
+    [ "esp:26", "drv1:DIR", "green", [ "h-19.05", "v9.6", "h-76.8", "v105.6" ] ],
+    [ "esp:27", "drv1:ENABLE", "green", [ "h-19.05", "v9.6", "h-105.6", "v19.2" ] ],
+    [ "drv1:1A", "stepper1:A-", "green", [ "h0" ] ],
+    [ "drv1:1B", "stepper1:A+", "green", [ "h0" ] ],
+    [ "drv1:2A", "stepper1:B+", "green", [ "h19.35", "v28.88", "h240" ] ],
+    [ "drv1:2B", "stepper1:B-", "green", [ "h28.95", "v67.28", "h9.6" ] ],
+    [ "drv1:GND.1", "esp:GND.2", "black", [ "v9.68", "h124.95", "v-345.6" ] ],
+    [ "drv1:GND.2", "esp:GND.2", "black", [ "h144.15", "v-278.32" ] ],
+    [ "drv1:RESET", "drv1:SLEEP", "red", [ "h-9.6", "v9.6" ] ],
+    [ "drv1:RESET", "esp:3V3", "red", [ "h-76.8", "v-86.4", "h115.2", "v-230.4", "h19.2" ] ],
+    [ "drv1:MS1", "drv1:GND.2", "black", [ "h-9.6", "v-38.4", "h57.6", "v9.6" ] ],
+    [ "drv1:MS2", "drv1:VMOT", "black", [ "h-19.2", "v-57.6", "h9.6" ] ],
+    [ "drv1:MS3", "drv1:VMOT", "black", [ "h-28.8", "v-67.2", "h76.8", "v-9.6" ] ],
+    [ "drv1:VDD", "drv1:RESET", "red", [ "h38.55", "v-153.52", "h-192", "v134.4" ] ]
+  ],
+  "dependencies": {}
+}
